@@ -1,0 +1,15 @@
+feature,importance,label
+sched_hour,0.1284959959977494,Scheduled departure hour
+humid,0.039613213354049395,Humidity (%)
+carrier,0.03811795661939692,Airline (carrier)
+month,0.031181498237973206,Month
+temp,0.02015297065454822,Temperature (F)
+pressure,0.018371750646482176,Air pressure (mb)
+day_of_week,0.015361273154976462,Day of week
+dest,0.008330701263982342,Destination airport
+wind_speed,0.004991989088998805,Wind speed (mph)
+origin,0.004780364744476251,Origin airport
+flights_same_hour,0.0028220246995931176,Departures in same hour (congestion)
+precip,0.001728555265242937,Precipitation (inches)
+visib,0.0013118929129122714,Visibility (miles)
+distance,0.0010617782034762601,Distance (miles)
