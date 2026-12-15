@@ -51,9 +51,20 @@ FEATURE_LABELS = {
 
 
 def load_raw():
-    """Load the flights, weather and airlines tables from the nycflights13 package."""
-    from nycflights13 import flights, weather, airlines
-    return flights.copy(), weather.copy(), airlines.copy()
+    """Load the flights, weather and airlines tables shipped with the nycflights13 package.
+
+    The CSV files are read directly from the package folder (instead of
+    `import nycflights13`), because the package's own loader needs
+    `pkg_resources`, which newer Python versions no longer include.
+    """
+    import importlib.util
+    import os
+    pkg_dir = list(importlib.util.find_spec("nycflights13").submodule_search_locations)[0]
+    data = os.path.join(pkg_dir, "data")
+    flights = pd.read_csv(os.path.join(data, "flights.csv.zip"))
+    weather = pd.read_csv(os.path.join(data, "weather.csv"))
+    airlines = pd.read_csv(os.path.join(data, "airlines.csv"))
+    return flights, weather, airlines
 
 
 def build_dataset(flights: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:
